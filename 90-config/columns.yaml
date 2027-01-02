@@ -128,6 +128,19 @@ columns:
     min_items: 1   # 3 emptied whole columns: one good fit beats none (11-22 replay)
     filter:
       keywords: ["agent as a service", "AaaS", "AI agency", "freelance", "side income", "solo founder", "indie hacker", "MRR", "ARR", "pricing", "paying customers", "outcome-based", "副業", "接案", "營收", "定價"]
+  - id: big-tech-engineering
+    display_name: "🏗️ 大廠工程實戰"
+    prompt: "Cloudflare 與 Uber 工程部落格的最新文章：解決什麼問題、怎麼做、成效如何。"
+    selection_mode: chronological   # every post from these blogs, newest first, no curation call
+    # 30 days so the initial backlog drains 3 per day. These sources leave the
+    # curated pool, so a post shows here (or in TOP 3), never in another column.
+    lookback_days: 30
+    max_items: 3
+    skip_repeated_stories: true
+    filter:
+      sources:
+        - cloudflare-blog
+        - uber-engineering
   - id: lenny
     display_name: "🎙️ Lenny's Newsletter・Podcast"
     prompt: "Lenny's Newsletter 的每一篇新文章，包含 podcast 單集（feed 附節目筆記）。"
