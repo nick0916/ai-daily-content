@@ -1,5 +1,5 @@
 # Every URL below was verified (HTTP 200 + parseable entries) on 2026-10-18.
-# `model:` overrides the per-item summarization model (default claude-sonnet-5-5);
+# `model:` overrides the per-item summarization model (default claude-sonnet-5-6);
 # low-signal feeds (third-party release notes, tier 3) use Haiku to save quota.
 sources:
   - name: claude-code-releases
