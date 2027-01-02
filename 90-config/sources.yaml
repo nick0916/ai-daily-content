@@ -324,3 +324,14 @@ sources:
     tier: 3
     source_weight: 0.4
     model: claude-haiku-5-5
+  # ── Company engineering blogs (added 2027-01-02) ──
+  - name: cloudflare-blog          # whole blog, full text in content
+    kind: rss
+    url: https://blog.cloudflare.com/rss/
+    tier: 2
+    source_weight: 0.6
+  - name: uber-engineering         # no RSS: listing page + article fetch
+    kind: uber
+    url: https://www.uber.com/us/en/blog/engineering/
+    tier: 2
+    source_weight: 0.6
