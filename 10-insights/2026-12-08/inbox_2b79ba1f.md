@@ -1,0 +1,54 @@
+---
+id: inbox_2b79ba1f
+date: 2026-12-08
+source_ref: "[[00-inbox/2026-12-08/0330-cloudflare-blog-making-sites-using-cloudflare-easier-to-ed18]]"
+title: "Making sites using Cloudflare easier to find"
+url: https://blog.cloudflare.com/ai-discovery/
+source: cloudflare-blog
+published_at: 2026-12-08T19:06:08+00:00
+fetched_at: 2027-01-02T03:33:16.430540+00:00
+model: claude-sonnet-5-5
+tokens_in: 0
+tokens_out: 0
+summary_zh: "Cloudflare 把網站「存在、能否載入、是否更新、受關注程度」等頁面資訊分享給搜尋與 AI 服務，讓更多頁面被發現並減少無謂爬取。 **Why** 爬蟲主要靠連結找頁面，許多具體但少被連結的頁面（如在地活動時間表）會被漏掉，AI 助理不知道頁面存在就無法引用；另外 11 月有超過 30% 的具名爬蟲請求是重複抓取相同資料。 **How** 分享的是頁面層級的 insight，包含網址、是否可載入、內容是否變動、聚合的流量興趣（如國家分布），不含頁面內容、個別訪客資訊，也不授予存取權；僅與遵循 Cloudflare 負責任 AI bot 原則的服務合作，且 WAF、bot management、AI Crawl Control 的規則仍優先生效。 **What** 自 2027 年 1 月 15 日起，所有方案的所有網站預設啟用「Share site and page insights」，新網站自 2026 年 12 月 8 日起就包含在內；可到 Agent Readiness → Overview 依網域關閉。10 月的試點僅涵蓋約 1% 網路流量，OpenAI 因此發現並索引了數億個先前未見過的網頁。Cloudflare 並預告將推出 Cloudflare verifier，用於檢查已知頁面是否可抓取與是否變動，會在日誌中表明身分且可被封鎖。"
+key_points:
+  - "預設啟用：2027/1/15 起所有方案的現有網站開始分享 insight；每個網域一個開關，1/15 前關閉則不會分享任何資料"
+  - "分享內容僅限頁面存在、可否載入、是否變動、聚合流量興趣；不含內容、IP、cookie 或帳號，且會排除可能只給個人的網址（如取消訂閱連結）"
+  - "數據：試點僅佔約 1% 網路流量，OpenAI 因而發現並索引數億個新頁面；11 月超過 30% 的具名爬蟲請求是重複抓取"
+tags: [ai-crawlers, content-discovery, cloudflare, web-indexing, opt-out]
+topics: [product_and_org.product]
+importance: 3
+novelty: 3
+insight_quality: 2
+insight_type: announcement
+deep_dive_candidate: false
+deep_dive_approved: false
+---
+
+## Making sites using Cloudflare easier to find
+
+Cloudflare 把網站「存在、能否載入、是否更新、受關注程度」等頁面資訊分享給搜尋與 AI 服務，讓更多頁面被發現並減少無謂爬取。
+
+**Why** 爬蟲主要靠連結找頁面，許多具體但少被連結的頁面（如在地活動時間表）會被漏掉，AI 助理不知道頁面存在就無法引用；另外 11 月有超過 30% 的具名爬蟲請求是重複抓取相同資料。
+
+**How** 分享的是頁面層級的 insight，包含網址、是否可載入、內容是否變動、聚合的流量興趣（如國家分布），不含頁面內容、個別訪客資訊，也不授予存取權；僅與遵循 Cloudflare 負責任 AI bot 原則的服務合作，且 WAF、bot management、AI Crawl Control 的規則仍優先生效。
+
+**What** 自 2027 年 1 月 15 日起，所有方案的所有網站預設啟用「Share site and page insights」，新網站自 2026 年 12 月 8 日起就包含在內；可到 Agent Readiness → Overview 依網域關閉。10 月的試點僅涵蓋約 1% 網路流量，OpenAI 因此發現並索引了數億個先前未見過的網頁。Cloudflare 並預告將推出 Cloudflare verifier，用於檢查已知頁面是否可抓取與是否變動，會在日誌中表明身分且可被封鎖。
+
+### 重點
+- 預設啟用：2027/1/15 起所有方案的現有網站開始分享 insight；每個網域一個開關，1/15 前關閉則不會分享任何資料
+- 分享內容僅限頁面存在、可否載入、是否變動、聚合流量興趣；不含內容、IP、cookie 或帳號，且會排除可能只給個人的網址（如取消訂閱連結）
+- 數據：試點僅佔約 1% 網路流量，OpenAI 因而發現並索引數億個新頁面；11 月超過 30% 的具名爬蟲請求是重複抓取
+
+**原文：** [cloudflare-blog](https://blog.cloudflare.com/ai-discovery/)
+
+---
+
+### 📄 原文內容
+
+<details>
+<summary>點此展開 / 收合</summary>
+
+In October, we shared early results from our research pilot. Using insights from sites that made up only about 1% of Cloudflare's network, OpenAI discovered and indexed hundreds of millions of web pages it hadn't seen before. Those pages were public — they were just hard to find. The other 99% of our network wasn't part of the pilot. Starting January 15, 2027, we're extending this to every site on Cloudflare, on every plan. A new setting, Share site and page insights , helps your site get discovered, and helps search and AI services keep up as it changes. The goal is for more of your pages to be found, with fewer wasted requests to your site. We're enabling it for everyone, but you remain in control. A single switch in your dashboard turns it off. Here's what we share, what we don't, how your existing controls apply, and how to opt out. Being found comes first How people find information is changing. Think about why you choose the small businesses in your life. You go to the deli because the person behind the counter remembers your name, or to the dry cleaner because it's on your way home. More and more, though, an AI assistant or agent does the looking for you, and it cares about neither. It has all the time it needs, and it picks what it knows the most about. That favors whoever is already well known. A lot of what's useful on the web is specific and rarely linked to: the application deadline for a local arts grant, the events calendar at an independent bookshop, this week's timetable at a local swimming pool. Crawlers find most pages by following links, so pages like these get missed. And if an assistant or agent doesn't know your page exists, it can't cite it, recommend it, or send anyone to it. Cloudflare knows these pages exist because requests for them pass through our network. That traffic tells us a page is there, whether it loads, and how much interest it gets. Each of these is an insight: a line of data about a page, such as “the page /events/spring-fair exists, it loads, and its content has recently changed.” We can pass that on to a search or AI service without sharing any of your content. That is what the pilot tested, and it worked. There's a second benefit we're working toward. In November, more than 30% of named crawler requests were redundant, fetching the same data multiple times. Cloudflare handled most of these for you with our cache and rules engine, but you may still be paying to serve any request that gets through. A crawler that knows a page is unchanged can skip the trip, making the Internet more efficient. These insights can help with that. A service that knows a page is broken or redirects elsewhere can skip it without sending a request. A service that knows a page is unchanged can skip that trip too. Cutting those repeat visits is what we're measuring next, and we'll share what we learn. Some sites may see more crawling at first, as pages that had never been found are indexed for the first time. What we share, and what we don't We share a few insights about each page: that it exists, whether it loads, whether it has changed, and how much interest it gets. We don't share what's on the page. These insights reflect three things a search or AI service wants to know about a site: What exists: addresses of public pages, whether they load, and what kind of page each one is, such as a regular web page, an RSS feed, or an API endpoint What's changed: an indication that a page's content is new or different since it was last seen What matters: how much interest your site and its pages get from humans and bots, in which countries, and whether Cloudflare's own security systems have flagged the domain These insights are built on what Cloudflare itself observes about your site on our own network, along with public records such as when a domain was registered. The insights we share will evolve as we learn what helps. Our developer docs always have the current list. What we don’t share: Your content: An insight is data about a page, such as its address, whether it loads, and whether it has changed. We don’t share the text, images, or files on your pages, and the insights don't grant anyone else permission to access your pages. Anything about individual visitors: No IP addresses, cookies, or accounts. Anything we share about traffic is an aggregate. For example, an insight might say a page was requested about 2,000 times in a day, mostly from Germany, but never who made those requests. Pages that aren’t meant to be found: Our goal is to help public pages get discovered, so we take steps to leave out addresses that may be meant for one person, like an unsubscribe link. Your controls always win Sharing insights doesn't override any rule you've set. The choices you've already made in WAF rules and bot management, including AI Crawl Control, still apply without you doing anything. We also choose who we work with. We share insights with services whose crawlers follow our responsible AI bot principles : they say who they are and what they're for, and they respect the choices you've made. An easy way to turn it off In the dashboard, go to Agent Readiness → Overview . This is already where you go in the dashboard to optimize and manage your site for agents. If you’d like to no longer share insights, turn off Share site and page insights . One setting per domain covers every insight and every recipient. Turning this off stops us from sharing the insights that help crawlers find your pages. It doesn't block them: crawlers you allow will still visit. Every site on Cloudflare gets the benefit, on every plan. New sites are included from signup, starting today, December 8. We’ll start sending insights for existing sites on all plans from January 15, 2027. If you'd rather not take part, turn the setting off before January 15 and nothing is shared. You can also turn it off, or back on, at any time after that. Why we’ve turned this on Discovery is what powers an open and diverse Internet, and these insights help sites of all sizes get found. Services can't cite, recommend, or send anyone to a page they don't know about. In our pilot, sharing these insights brought hundreds of millions of previously undiscovered pages into view. If you care about whether, and how, your site shows up in AI services, this is where to start. These discovery signals are designed to make crawling less wasteful over time. A service that knows which pages exist, which are broken, and which have changed needs fewer requests to stay up to date, and you serve fewer requests that don’t bring you business. None of this changes who can access your site. If you've blocked a crawler, it stays blocked. A benefit like this shouldn't depend on finding a setting. So every site gets it from the start, and one control turns it off. A verifier that says who it is Seeing a page pass through our network doesn't necessarily tell us whether a search service can fetch it. The page might sit behind a login, or the site's own security rules might turn that service away. Pointing services at pages they can't reach wastes their requests and your resources. Soon, we'll introduce a Cloudflare verifier. It checks that pages we've observed can be fetched and notes when they've changed, including pages that need JavaScript to render. We’re designing it to: visit only sites that are sharing insights fetch individual pages we already know about to check for changes, rather than following links to explore your site identify itself in your logs, and be blockable in WAF rules and bot management, including AI Crawl Control What you need to do For most sites, you don’t need to do anything. From January 15, 2027, your pages will be easier for search and AI services to find. To check or change the setting, open Share site and page insights in your dashboard . The web works best when the most useful page gets found, whoever published it. For that to stay true as more people turn to AI, assistants need to see more of the web, crawlers need to waste less of everyone's resources doing it, and site owners need to stay in charge of who gets in. That is what helping to build a better Internet means to us, and this is one more step toward it.
+
+</details>
